@@ -1,0 +1,562 @@
+{
+  "updated_at": "2026-12-11T02:30:30.893Z",
+  "EN": [
+    {
+      "episode_id": "en_261211_01",
+      "category": "캠퍼스 생활",
+      "title": "[12/11] 입학 첫날 학생 식당 & C동 찾기",
+      "scene_desc": "입학 첫날 학생 식당 줄에서 만난 Alex와 함께 점심을 먹으며 자기소개를 하고, 오후 수업이 있는 C동 강의실까지 같이 걸어가는 상황입니다.",
+      "speaker_a": "Alex",
+      "speaker_b": "Aran",
+      "lines": [
+        {
+          "scene_no": 1,
+          "line_no": 1,
+          "speaker": "A",
+          "text": "Hi! Is this your first day here too? The line is really long today. Do you know what is good on the menu?",
+          "ko_text": "안녕하세요! 오늘 여기 첫날이세요? 오늘 줄이 정말 기네요. 메뉴 중에 뭐가 맛있는지 아세요?",
+          "cloze_words": [
+            "first day",
+            "on the menu"
+          ],
+          "tip": "식당 메뉴 중 맛있는 것을 물을 때 what is good on the menu라고 합니다.",
+          "audio_file": "en_261211_01_s01_01.mp3"
+        },
+        {
+          "scene_no": 1,
+          "line_no": 2,
+          "speaker": "B",
+          "text": "Hi! I'm new here. You too? I heard everything is good here.",
+          "ko_text": "안녕하세요! 저도 여기 처음이에요. 그쪽도요? 여기 음식이 다 맛있다고 들었어요.",
+          "cloze_words": [
+            "new here",
+            "I heard"
+          ],
+          "tip": "학교 식당은 restaurant보다 간단히 here 또는 at this cafeteria가 자연스럽습니다.",
+          "audio_file": "en_261211_01_s01_02.mp3"
+        },
+        {
+          "scene_no": 1,
+          "line_no": 3,
+          "speaker": "A",
+          "text": "That's great to hear! Yes, I just started today too. I think I'll try the chicken. What are you going to get?",
+          "ko_text": "잘됐네요! 네, 저도 오늘 막 시작했어요. 전 치킨을 먹어볼까 해요. 뭐 드실 거예요?",
+          "cloze_words": [
+            "try the chicken",
+            "going to get"
+          ],
+          "tip": "음식을 주문하거나 고를 때 get을 가장 흔하게 씁니다.",
+          "audio_file": "en_261211_01_s01_03.mp3"
+        },
+        {
+          "scene_no": 1,
+          "line_no": 4,
+          "speaker": "B",
+          "text": "I don't know yet. Actually, I'm very hungry, so I could eat anything.",
+          "ko_text": "아직 모르겠어요. 사실 지금 너무 배고파서 뭐든 다 먹을 수 있어요.",
+          "cloze_words": [
+            "don't know yet",
+            "eat anything"
+          ],
+          "tip": "가리지 않고 뭐든 먹을 수 있다는 뜻일 때는 everything 대신 anything을 씁니다.",
+          "audio_file": "en_261211_01_s01_04.mp3"
+        },
+        {
+          "scene_no": 1,
+          "line_no": 5,
+          "speaker": "A",
+          "text": "Haha, me too! I skipped breakfast this morning. By the way, I'm Alex. Do you want to grab a table together after we get our food?",
+          "ko_text": "하하, 저도요! 오늘 아침을 걸렀거든요. 그나저나 전 알렉스예요. 음식 받고 나서 같이 자리 잡고 앉을래요?",
+          "cloze_words": [
+            "skipped breakfast",
+            "grab a table"
+          ],
+          "tip": "grab a table: 식당이나 카페에서 자리를 잡다",
+          "audio_file": "en_261211_01_s01_05.mp3"
+        },
+        {
+          "scene_no": 1,
+          "line_no": 6,
+          "speaker": "B",
+          "text": "Sure! That sounds great. I'm Aran, nice to meet you.",
+          "ko_text": "좋아요! 잘됐네요. 전 아란이에요, 만나서 반가워요.",
+          "cloze_words": [
+            "sounds great"
+          ],
+          "tip": "상대 제안에 흔쾌히 동의할 때 쓰는 핵심 맞장구 표현입니다.",
+          "audio_file": "en_261211_01_s01_06.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 7,
+          "speaker": "A",
+          "text": "Nice to meet you too, Aran! Oh, look, it's finally our turn. Let's grab our trays and find a seat near the window. Where are you from?",
+          "ko_text": "저도 만나서 반가워요, 아란! 어, 드디어 우리 차례네요. 식판 챙겨서 창가 쪽 자리 찾아요. 어디서 오셨어요?",
+          "cloze_words": [
+            "grab our trays",
+            "near the window"
+          ],
+          "tip": "grab our trays: 식판을 챙기다",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 8,
+          "speaker": "B",
+          "text": "I'm from South Korea. How about you?",
+          "ko_text": "한국에서 왔어요. 그쪽은요?",
+          "cloze_words": [
+            "How about you"
+          ],
+          "tip": "상대방에게 가볍게 되물을 때는 How about you? 또는 What about you?",
+          "audio_file": "en_261211_01_s02_08.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 9,
+          "speaker": "A",
+          "text": "I'm from Seattle, in the US. Oh, I love Korean food! I tried bibimbap last week and it was amazing. What are you studying here, Aran?",
+          "ko_text": "미국 시애틀에서 왔어요. 오, 저 한식 정말 좋아해요! 지난주에 비빔밥 먹어봤는데 최고였어요. 여기선 무슨 공부 하세요, 아란?",
+          "cloze_words": [
+            "What are you studying"
+          ],
+          "tip": "전공이나 수강 과정을 물을 때 자주 쓰이는 질문입니다.",
+          "audio_file": "en_261211_01_s02_09.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 10,
+          "speaker": "B",
+          "text": "I'm at Asia Pacific School. What about you?",
+          "ko_text": "저는 아시아 퍼시픽 스쿨 과정에 있어요. 그쪽은요?",
+          "cloze_words": [
+            "I'm at"
+          ],
+          "tip": "특정 학교에 소속되어 있을 때는 in보다 전치사 at을 씁니다.",
+          "audio_file": "en_261211_01_s02_10.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 11,
+          "speaker": "A",
+          "text": "Oh, cool! That sounds really interesting. I'm studying business here. Do you have any classes this afternoon?",
+          "ko_text": "오, 멋지네요! 전 여기서 경영학을 공부해요. 오늘 오후에 수업 있어요?",
+          "cloze_words": [
+            "this afternoon"
+          ],
+          "tip": "오늘 오후는 today afternoon이 아니라 this afternoon이라고 합니다.",
+          "audio_file": "en_261211_01_s02_11.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 12,
+          "speaker": "B",
+          "text": "No, not yet. I heard classes start tomorrow.",
+          "ko_text": "아니요, 아직 없어요. 내일부터 수업이 시작된다고 들었어요.",
+          "cloze_words": [
+            "classes start tomorrow"
+          ],
+          "tip": "수업이 시작된다고 할 때는 classes를 주어로 써서 classes start tomorrow라고 합니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 13,
+          "speaker": "A",
+          "text": "Oh, nice! You have a free afternoon today. Maybe you can explore the campus after lunch. Do you know where your classroom is?",
+          "ko_text": "오, 좋네요! 오늘 오후엔 자유 시간이네요. 점심 먹고 캠퍼스 구경하면 되겠어요. 강의실 어디인지는 아세요?",
+          "cloze_words": [
+            "explore the campus",
+            "where your classroom is"
+          ],
+          "tip": "간접의문문 어순: 의문사(where) + 주어(your classroom) + 동사(is)",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 14,
+          "speaker": "B",
+          "text": "Not yet. I want to look around the campus after lunch.",
+          "ko_text": "아직요. 점심 먹고 캠퍼스를 좀 둘러보려고요.",
+          "cloze_words": [
+            "look around"
+          ],
+          "tip": "look around: (장소를) 둘러보다, 구경하다",
+          "audio_file": "en_261211_01_s02_14.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 15,
+          "speaker": "A",
+          "text": "That's a great idea! I have an hour before my afternoon class. I can walk with you and help you find your building if you want.",
+          "ko_text": "좋은 생각이에요! 제 오후 수업 전까지 1시간 여유가 있거든요. 원하시면 같이 걸으면서 건물 찾는 거 도와드릴 수 있어요.",
+          "cloze_words": [
+            "walk with you",
+            "if you want"
+          ],
+          "tip": "상대에게 부담 없이 제안할 때 문장 끝에 if you want를 붙입니다.",
+          "audio_file": "en_261211_01_s02_15.mp3"
+        },
+        {
+          "scene_no": 2,
+          "line_no": 16,
+          "speaker": "B",
+          "text": "Really? Thank you! What time does your class start?",
+          "ko_text": "정말요? 고마워요! 수업이 몇 시에 시작해요?",
+          "cloze_words": [
+            "What time does"
+          ],
+          "tip": "시작 시각을 물을 때 가장 기본이 되는 의문문 패턴입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 17,
+          "speaker": "A",
+          "text": "My class starts at 2:00 p.m., so we have plenty of time! Let's finish our lunch first. Do you have your schedule or a campus map on your phone?",
+          "ko_text": "제 수업은 오후 2시에 시작해서 시간 넉넉해요! 일단 점심부터 마저 먹어요. 휴대폰에 시간표나 캠퍼스 지도 있어요?",
+          "cloze_words": [
+            "plenty of time",
+            "on your phone"
+          ],
+          "tip": "plenty of time: 충분한 시간, 넉넉한 시간",
+          "audio_file": "en_261211_01_s03_17.mp3"
+        },
+        {
+          "scene_no": 3,
+          "line_no": 18,
+          "speaker": "B",
+          "text": "That's great. I have my schedule and a campus map on my phone.",
+          "ko_text": "잘됐네요. 휴대폰에 시간표랑 캠퍼스 지도 둘 다 있어요.",
+          "cloze_words": [
+            "schedule and a campus map"
+          ],
+          "tip": "시간표와 지도를 함께 말할 때 schedule and a campus map으로 연결합니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 19,
+          "speaker": "A",
+          "text": "Awesome! Let's take our trays back and head outside. Show me your map, and we can find your building together. What is the name of the building on your schedule?",
+          "ko_text": "좋아요! 식판 반납하고 밖으로 나가요. 지도 보여주시면 같이 건물 찾아봐요. 시간표에 건물 이름이 뭐라고 되어 있어요?",
+          "cloze_words": [
+            "head outside"
+          ],
+          "tip": "head outside: 밖으로 나가다",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 20,
+          "speaker": "B",
+          "text": "Maybe Building C. Do you know where that is? Is it far from here?",
+          "ko_text": "아마 C동일 거예요. 거기가 어디 있는지 아세요? 여기서 멀어요?",
+          "cloze_words": [
+            "where that is",
+            "far from here"
+          ],
+          "tip": "앞에 나온 건물(Building C)을 가리킬 때는 there 대신 that이나 it을 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 21,
+          "speaker": "A",
+          "text": "Oh, Building C is super close! Look over there behind the big library. It only takes about three minutes to walk there. Let's walk over together so you know the way!",
+          "ko_text": "오, C동은 엄청 가까워요! 저기 큰 도서관 뒤쪽 보세요. 걸어서 3분밖에 안 걸려요. 길 익히실 수 있게 같이 걸어가요!",
+          "cloze_words": [
+            "super close",
+            "takes about three minutes"
+          ],
+          "tip": "It takes + 시간 + to동사: ~하는 데 시간이 얼마나 걸리다",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 22,
+          "speaker": "B",
+          "text": "Wow, good. Actually, I'm a little nervous. My English isn't very good yet, and this is my first time in the US, so everything is still new to me.",
+          "ko_text": "와, 다행이다. 사실 좀 긴장돼요. 영어도 아직 서툴고 미국에 온 것도 이번이 처음이라 모든 게 다 낯설거든요.",
+          "cloze_words": [
+            "a little nervous",
+            "first time in the US",
+            "still new to me"
+          ],
+          "tip": "처음 방문했을 때는 This is my first time in + 장소 패턴을 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 23,
+          "speaker": "A",
+          "text": "Hey, don't worry at all! Your English is really easy to understand. Everyone here is super friendly, so you'll feel comfortable soon. Look, right here is Building C!",
+          "ko_text": "에이, 전혀 걱정 마세요! 영어 정말 알아듣기 쉬운데요. 여기 사람들 다 엄청 친절해서 금방 편해지실 거예요. 보세요, 바로 여기가 C동이에요!",
+          "cloze_words": [
+            "don't worry at all",
+            "easy to understand"
+          ],
+          "tip": "don't worry at all: 전혀 걱정하지 마세요",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 24,
+          "speaker": "B",
+          "text": "Thank you for saying that. I'm excited about my new campus life. I'm older than most students here, so I don't know what to say to them. But I'm very lucky today because I met a kind person like you.",
+          "ko_text": "그렇게 말해줘서 고마워요. 새로운 캠퍼스 생활이 정말 기대돼요. 제가 여기 다른 학생들보다 나이가 좀 있어서 무슨 말을 해야 할지 모르겠거든요. 그래도 오늘 당신처럼 친절한 사람을 만나서 정말 행운이에요.",
+          "cloze_words": [
+            "excited about",
+            "what to say",
+            "a kind person like you"
+          ],
+          "tip": "설레고 기대될 때는 expect 대신 be excited about을 사용합니다.",
+          "audio_file": "en_261211_01_s03_24.mp3"
+        },
+        {
+          "scene_no": 3,
+          "line_no": 25,
+          "speaker": "A",
+          "text": "Aww, thank you! Don't worry about age at all. People of all ages study here, and everyone just wants to make friends. I have to head to my class soon, so let's get coffee after class tomorrow!",
+          "ko_text": "아, 고마워요! 나이는 전혀 신경 쓰지 마세요. 여긴 다양한 연령대 사람들이 공부하고, 다들 친구 사귀고 싶어 해요. 전 곧 수업 가야 해서, 내일 수업 끝나고 같이 커피 마셔요!",
+          "cloze_words": [
+            "make friends",
+            "head to my class"
+          ],
+          "tip": "head to ~: ~로 향하다, 가다",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 26,
+          "speaker": "B",
+          "text": "Thank you so much for your help. Good luck with your class. See you tomorrow!",
+          "ko_text": "도와줘서 정말 고마워요. 수업 잘 들어요. 내일 봐요!",
+          "cloze_words": [
+            "Good luck with"
+          ],
+          "tip": "상대방의 수업이나 일에 행운을 빌어줄 때 Good luck with ~ 를 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 27,
+          "speaker": "A",
+          "text": "You're very welcome, Aran! Let's meet in front of the cafeteria around noon tomorrow. Have fun looking around the campus today. See you tomorrow!",
+          "ko_text": "천만에요, 아란! 내일 정오쯤에 식당 앞에서 만나요. 오늘 캠퍼스 구경 재미있게 하세요. 내일 봐요!",
+          "cloze_words": [
+            "around noon",
+            "Have fun"
+          ],
+          "tip": "Have fun + -ing: ~하면서 즐거운 시간 보내다",
+          "audio_file": "en_261211_01_s03_27.mp3"
+        },
+        {
+          "scene_no": 3,
+          "line_no": 28,
+          "speaker": "B",
+          "text": "Okay, I'll see you tomorrow. Have a great afternoon!",
+          "ko_text": "네, 내일 봐요. 즐거운 오후 보내세요!",
+          "cloze_words": [
+            "Have a great afternoon"
+          ],
+          "tip": "오후에 헤어질 때 건네는 다정한 작별 인사입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 29,
+          "speaker": "A",
+          "text": "Thanks, Aran! You have a great afternoon too. Good luck exploring the campus! Bye!",
+          "ko_text": "고마워요, 아란! 아란도 즐거운 오후 보내고, 캠퍼스 탐방 잘해요! 안녕!",
+          "cloze_words": [
+            "Good luck exploring"
+          ],
+          "tip": "Good luck + -ing: ~하는 데 행운을 빌어 / 잘해!",
+          "audio_file": ""
+        }
+      ]
+    }
+  ],
+  "ZH": [
+    {
+      "episode_id": "zh_261211_01",
+      "category": "일상 생활",
+      "title": "[12/11] 이웃 린나와 주말 계획 & 무협소설 수다",
+      "scene_desc": "금요일 오후 아파트 단지 내 카페 앞에서 마주친 이웃 친구 린나(林娜)와 주말 계획을 나누다가, 두 사람 모두 무협·로맨스 소설을 좋아한다는 공통점을 발견하고 다음 주에 함께 커피를 마시기로 약속하는 상황입니다.",
+      "speaker_a": "林娜",
+      "speaker_b": "Aran",
+      "lines": [
+        {
+          "scene_no": 1,
+          "line_no": 1,
+          "speaker": "A",
+          "text": "嗨，真巧啊！我刚买完咖啡准备回家，你也刚忙完吗？这周末你有什么打算，打算在家好好休息还是出去逛逛？",
+          "pinyin": "Hāi, zhēn qiǎo a! Wǒ gāng mǎi wán kāfēi zhǔnbèi huíjiā, nǐ yě gāng máng wán ma? Zhè zhōumò nǐ yǒu shénme dǎsuàn, dǎsuàn zài jiā hǎohāo xiūxi háishi chūqù guàngguang?",
+          "ko_text": "안녕, 정말 우연이네! 난 방금 커피 사고 집에 가려던 참인데, 너도 막 일 마쳤어? 이번 주말에 무슨 계획 있어, 집에서 푹 쉴 거야 아니면 밖에 나가서 구경할 거야?",
+          "cloze_words": [
+            "真巧",
+            "有什么打算",
+            "好好休息"
+          ],
+          "tip": "真巧(정말 우연이다)는 길에서 지인을 우연히 마주쳤을 때 가장 자연스러운 인사말입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 1,
+          "line_no": 2,
+          "speaker": "B",
+          "text": "这周末我打算去图书馆看书，你呢？你有什么打算？",
+          "pinyin": "Zhè zhōumò wǒ dǎsuàn qù túshūguǎn kànshū, nǐ ne? Nǐ yǒu shénme dǎsuàn?",
+          "ko_text": "이번 주말에 나는 도서관에 가서 책을 읽으려고 해, 너는? 너는 무슨 계획 있어?",
+          "cloze_words": [
+            "打算",
+            "去图书馆看书"
+          ],
+          "tip": "打算 + 동사구는 '~할 계획이다'라는 뜻으로 주말이나 미래 계획을 말할 때 자주 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 1,
+          "line_no": 3,
+          "speaker": "A",
+          "text": "去图书馆真不错，既安静又舒服！我这周末本来打算去逛街，不过天气预报说可能会降温，所以我决定还是待在家里做顿好吃的。对了，你最近在看什么类型的书啊？",
+          "pinyin": "Qù túshūguǎn zhēn búcuò, jì ānjìng yòu shūfu! Wǒ zhè zhōumò běnlái dǎsuàn qù guàngjiē, búguò tiānqì yùbào shuō kěnéng huì jiàngwēn, suǒyǐ wǒ juédìng háishi dāi zài jiālǐ zuò dùn hǎochī de. Duìle, nǐ zuìjìn zài kàn shénme lèixíng de shū a?",
+          "ko_text": "도서관에 가는 거 정말 좋지, 조용하고 편하잖아! 난 이번 주말에 원래 쇼핑하러 가려 했는데, 일기예보에서 기온이 떨어질 수도 있다고 해서 그냥 집에 있으면서 맛있는 거 한 끼 해 먹기로 했어. 그나저나 너 요즘 어떤 종류의 책 읽고 있어?",
+          "cloze_words": [
+            "既安静又舒服",
+            "本来",
+            "不过",
+            "对了"
+          ],
+          "tip": "既…又…는 두 가지 장점을 동시에 나열할 때 쓰는 HSK 4급 핵심 구문입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 1,
+          "line_no": 4,
+          "speaker": "B",
+          "text": "在家里吃好吃的东西也挺好的。最近我在看爱情小说。",
+          "pinyin": "Zài jiālǐ chī hǎochī de dōngxi yě tǐng hǎo de. Zuìjìn wǒ zài kàn àiqíng xiǎoshuō.",
+          "ko_text": "집에서 맛있는 거 먹는 것도 참 좋지. 요즘 나는 로맨스 소설을 읽고 있어.",
+          "cloze_words": [
+            "挺好的",
+            "在看",
+            "爱情小说"
+          ],
+          "tip": "'연애 소설'은 爱情小说이라고 하며, 요즘 읽고 있는 진행 중의 일에는 동사 앞에 在를 붙입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 5,
+          "speaker": "A",
+          "text": "原来你喜欢看爱情小说啊，我也特别喜欢！看这种小说的时候，心情都会跟着变好，特别放松。这本小说讲的是什么样的故事？是不是特别浪漫？",
+          "pinyin": "Yuánlái nǐ xǐhuan kàn àiqíng xiǎoshuō a, wǒ yě tèbié xǐhuan! Kàn zhè zhǒng xiǎoshuō de shíhou, xīnqíng dōu huì gēnzhe biàn hǎo, tèbié fàngsōng. Zhè běn xiǎoshuō jiǎng de shì shénme yàng de gùshi? Shì bu shì tèbié làngmàn?",
+          "ko_text": "네가 로맨스 소설을 좋아하는구나, 나도 엄청 좋아해! 이런 소설을 읽을 땐 기분도 덩달아 좋아지고 마음이 참 편해지잖아. 이 소설은 어떤 이야기를 다루고 있어? 엄청 로맨틱해?",
+          "cloze_words": [
+            "原来",
+            "跟着",
+            "放松",
+            "浪漫"
+          ],
+          "tip": "原来는 몰랐던 사실을 새롭게 알게 되었을 때 '알고 보니 ~구나'라는 뉘앙스로 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 6,
+          "speaker": "B",
+          "text": "其实我本来喜欢武侠小说，你知道吗？武侠的故事非常有意思，我小时候常常看这类书。我最近看的小说里面既有武侠又有爱情。",
+          "pinyin": "Qíshí wǒ běnlái xǐhuan wǔxiá xiǎoshuō, nǐ zhīdào ma? Wǔxiá de gùshi fēicháng yǒuyìsi, wǒ xiǎoshíhou chángcháng kàn zhè lèi shū. Wǒ zuìjìn kàn de xiǎoshuō lǐmiàn jì yǒu wǔxiá yòu yǒu àiqíng.",
+          "ko_text": "사실 난 원래 무협소설을 좋아해, 그거 알아? 무협 이야기는 정말 재미있어서 어릴 때 이런 종류의 책을 자주 읽었거든. 내가 요즘 읽는 소설 안에는 무협도 있고 로맨스도 있어.",
+          "cloze_words": [
+            "其实",
+            "武侠小说",
+            "既有…又有…"
+          ],
+          "tip": "소설을 '읽다'는 念 대신 看이나 读를 쓰며, 두 요소가 함께 있을 때는 既有…又有…로 연결합니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 2,
+          "line_no": 7,
+          "speaker": "A",
+          "text": "哇，真没想到你小时候就喜欢看武侠！既有武侠又有爱情的小说我也特别喜欢，既刺激又感动，让人一看就停不下来。看来我们俩的爱好还真挺像的！",
+          "pinyin": "Wā, zhēn méi xiǎngdào nǐ xiǎoshíhou jiù xǐhuan kàn wǔxiá! Jì yǒu wǔxiá yòu yǒu àiqíng de xiǎoshuō wǒ yě tèbié xǐhuan, jì cìjī yòu gǎndòng, ràng rén yí kàn jiù tíng bu xiàlái. Kànlái wǒmen liǎ de àihào hái zhēn tǐng xiàng de!",
+          "ko_text": "와, 네가 어릴 때부터 무협을 좋아했을 줄은 정말 몰랐어! 무협도 있고 로맨스도 있는 소설은 나도 엄청 좋아해, 스릴 있으면서도 감동적이라 한 번 보면 멈출 수가 없잖아. 보니까 우리 둘 취향이 정말 꽤 비슷하네!",
+          "cloze_words": [
+            "真没想到",
+            "停不下来",
+            "看来",
+            "挺像的"
+          ],
+          "tip": "一 + 동사 + 就…는 '~하자마자 바로 ~하다'라는 뜻으로, 一看就停不下来(한 번 보면 멈출 수 없다)처럼 쓰입니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 8,
+          "speaker": "B",
+          "text": "真的吗？你也喜欢武侠小说啊？哇，我真高兴。我们以后经常聊聊武侠小说的故事，好吗？",
+          "pinyin": "Zhēn de ma? Nǐ yě xǐhuan wǔxiá xiǎoshuō a? Wā, wǒ zhēn gāoxìng. Wǒmen yǐhòu jīngcháng liáoliao wǔxiá xiǎoshuō de gùshi, hǎo ma?",
+          "ko_text": "정말이야? 너도 무협소설 좋아해? 와, 정말 기쁘다. 우리 앞으로 자주 무협소설 이야기에 대해 수다 떨자, 어때?",
+          "cloze_words": [
+            "以后",
+            "经常",
+            "聊聊"
+          ],
+          "tip": "친구와 특정 주제에 대해 편하게 이야기하자고 할 때는 说보다 聊聊(수다 떨다/이야기 나누다)를 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 9,
+          "speaker": "A",
+          "text": "那当然了！平时周围很少有人跟我聊武侠，今天能遇到你真的太高兴了。等这周末过去，我们找时间一起喝杯咖啡，好好聊聊吧！",
+          "pinyin": "Nà dāngrán le! Píngshí zhōuwéi hěn shǎo yǒu rén gēn wǒ liáo wǔxiá, jīntiān néng yùdào nǐ zhēn de tài gāoxìng le. Děng zhè zhōumò guòqù, wǒmen zhǎo shíjiān yìqǐ hē bēi kāfēi, hǎohāo liáoliao ba!",
+          "ko_text": "그럼 당연하지! 평소 주변에 나랑 무협 얘기할 사람이 거의 없었는데, 오늘 너를 만나서 정말 너무 기뻐. 이번 주말 지나고 시간 내서 같이 커피 한잔하면서 실컷 이야기하자!",
+          "cloze_words": [
+            "那当然了",
+            "平时",
+            "找时间",
+            "好好聊聊"
+          ],
+          "tip": "找时间(시간을 내다/찾다) + 동사구는 바쁜 일상 속에서 따로 시간을 맞춰 무엇을 하자고 제안할 때 씁니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 10,
+          "speaker": "B",
+          "text": "好呀，我很期待跟你好好聊聊，到时候我们再见面吧！",
+          "pinyin": "Hǎo ya, wǒ hěn qīdài gēn nǐ hǎohāo liáoliao, dào shíhou wǒmen zài jiànmiàn ba!",
+          "ko_text": "좋아, 너랑 실컷 이야기 나눌 날이 정말 기대돼, 그때 우리 다시 만나자!",
+          "cloze_words": [
+            "期待",
+            "到时候",
+            "再见面"
+          ],
+          "tip": "미래의 약속 시점을 가리킬 때는 那时 대신 구어체 필수 표현인 到时候(그때가 되면)를 사용합니다.",
+          "audio_file": ""
+        },
+        {
+          "scene_no": 3,
+          "line_no": 11,
+          "speaker": "A",
+          "text": "就这么说定了！你看天色也不早了，我得赶紧回家做晚饭了。祝你周末在图书馆看书愉快，下周我们联系！",
+          "pinyin": "Jiù zhème shuōdìng le! Nǐ kàn tiānsè yě bù zǎo le, wǒ děi gǎnjǐn huíjiā zuò wǎnfàn le. Zhù nǐ zhōumò zài túshūguǎn kànshū yúkuài, xià zhōu wǒmen liánxì!",
+          "ko_text": "그럼 그렇게 약속한 거다! 봐, 날도 벌써 어두워졌네, 난 얼른 집에 들어가서 저녁 해야겠다. 주말에 도서관에서 즐겁게 책 읽고, 다음 주에 연락하자!",
+          "cloze_words": [
+            "就这么说定了",
+            "赶紧",
+            "愉快",
+            "联系"
+          ],
+          "tip": "就这么说定了(그럼 그렇게 정한 거다)는 상대와 약속을 최종 확정할 때 쓰는 아주 자연스러운 마무리 표현입니다.",
+          "audio_file": ""
+        }
+      ]
+    }
+  ]
+}
