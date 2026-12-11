@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Roleplay Trainer | 영어·중국어 대화 암기 플레이어</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --primary-hover: #4338ca;
+      --speaker-a-bg: #ffffff;
+      --speaker-a-border: #cbd5e1;
+      --speaker-b-bg: #eef2ff;
+      --speaker-b-border: #c7d2fe;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header & Language Tabs */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .app-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .status-badge.offline {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .lang-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .quick-toggles {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-toggle.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Episode Selector & Briefing */
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .select-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .episode-select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .episode-select:focus {
+      border-color: var(--primary);
+    }
+
+    .scene-briefing {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--surface-sub);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .cast-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .cast-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .cast-tag.me {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Sticky Control Bar */
+    .sticky-controls {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      background: var(--primary-light);
+      border-radius: 9px;
+      margin-bottom: 9px;
+      font-size: 0.82rem;
+    }
+
+    .sub-btn {
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .play-all-btn {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .play-all-btn.playing {
+      background: var(--danger);
+    }
+
+    .audio-options {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .speed-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .shadow-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Dialogue Stream */
+    .scene-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .scene-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line-card {
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      border: 1.5px solid var(--speaker-a-border);
+      background: var(--speaker-a-bg);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .line-card.speaker-b {
+      background: var(--speaker-b-bg);
+      border-color: var(--speaker-b-border);
+      margin-left: 14px;
+    }
+
+    .line-card.speaker-a {
+      margin-right: 14px;
+    }
+
+    .line-card.is-playing {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    .line-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .speaker-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .speaker-b .speaker-badge {
+      color: var(--primary);
+    }
+
+    .me-pill {
+      font-size: 0.68rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .line-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .target-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2px 0;
+      word-break: keep-all;
+    }
+
+    .pinyin-text {
+      font-size: 0.86rem;
+      color: #6366f1;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .ko-text {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .tip-box {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    .tip-box strong {
+      color: var(--primary);
+    }
+
+    /* Role Masking Box */
+    .mask-box {
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .mask-box:hover {
+      background: #f8faff;
+    }
+
+    .mask-ko-prompt {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .mask-hint {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Cloze Drill Elements */
+    .cloze-blank-btn {
+      display: inline-block;
+      min-width: 72px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: 6px;
+      border: 1.5px dashed var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+
+    .cloze-blank-btn.revealed {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .cloze-input {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .cloze-input:focus {
+      border-color: var(--primary);
+    }
+
+    .cloze-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .cloze-input.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Quick Card Mode */
+    .flashcard-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .fc-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .fc-speaker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .fc-ko {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .fc-answer-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .fc-target {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .fc-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fc-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fc-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .mode-btn {
+        font-size: 0.76rem;
+        padding: 7px 2px;
+      }
+      .line-card.speaker-b {
+        margin-left: 6px;
+      }
+      .line-card.speaker-a {
+        margin-right: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 헤더 & 언어 전환 탭 -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="app-title">🎭 Roleplay Trainer</h1>
+        <span id="dataStatusBadge" class="status-badge">데이터 불러오는 중...</span>
+      </div>
+
+      <div class="lang-bar">
+        <div class="lang-tabs">
+          <button class="lang-tab active" data-lang="EN" onclick="setLanguage('EN')">🇺🇸 영어 (English)</button>
+          <button class="lang-tab" data-lang="ZH" onclick="setLanguage('ZH')">🇨🇳 중국어 (中文)</button>
+        </div>
+
+        <div class="quick-toggles">
+          <button id="pinyinToggleBtn" class="pill-toggle active hidden" onclick="togglePinyin()">병음 ON</button>
+          <button id="koToggleBtn" class="pill-toggle active" onclick="toggleGlobalKo()">해석 ON</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 에피소드 드롭다운 & 상황 설명 -->
+    <section class="episode-card">
+      <label for="episodeSelect" class="select-label">📚 암기할 롤플레잉 에피소드 선택</label>
+      <select id="episodeSelect" class="episode-select" onchange="onEpisodeChange()"></select>
+
+      <div id="sceneBriefing" class="scene-briefing"></div>
+      <div id="castRow" class="cast-row"></div>
+    </section>
+
+    <!-- 학습 모드 & 오디오 컨트롤 바 -->
+    <section class="sticky-controls">
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="full" onclick="setMode('full')">📖 전체보기</button>
+        <button class="mode-btn" data-mode="mask" onclick="setMode('mask')">🎭 역할가리기</button>
+        <button class="mode-btn" data-mode="cloze" onclick="setMode('cloze')">✍️ 빈칸채우기</button>
+        <button class="mode-btn" data-mode="card" onclick="setMode('card')">🃏 1문장집중</button>
+      </div>
+
+      <!-- 모드별 보조 컨트롤 -->
+      <div id="subControls" class="sub-controls hidden"></div>
+
+      <!-- 오디오 컨트롤 -->
+      <div class="audio-bar">
+        <button id="playAllBtn" class="play-all-btn" onclick="togglePlayAll()">▶ 전체 듣기</button>
+
+        <div class="audio-options">
+          <div class="speed-group">
+            <button class="speed-btn" data-speed="0.8" onclick="setSpeed(0.8)">0.8x</button>
+            <button class="speed-btn active" data-speed="1.0" onclick="setSpeed(1.0)">1.0x</button>
+            <button class="speed-btn" data-speed="1.2" onclick="setSpeed(1.2)">1.2x</button>
+          </div>
+
+          <label class="shadow-label">
+            <input type="checkbox" id="shadowPauseCheck" checked />
+            문장마다 2초 멈춤
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 메인 대화 / 학습 영역 -->
+    <main id="mainContent"></main>
+  </div>
+
+  <script>
+    /**
+     * 내장 기본 샘플 데이터 (GitHub JSON 업로드 전에도 즉시 실행 가능)
+     */
+    const FALLBACK_DATA = {
+      updated_at: "2026-12-11T11:00:00.000Z",
+      EN: [
+        {
+          episode_id: "en_261211_01",
+          category: "캠퍼스 생활",
+          title: "[12/11] 입학 첫날 학생 식당 & C동 찾기",
+          scene_desc: "입학 첫날 학생 식당 줄에서 만난 Alex와 함께 점심을 먹으며 자기소개를 하고, 오후 수업이 있는 C동 강의실까지 같이 걸어가는 상황입니다.",
+          speaker_a: "Alex",
+          speaker_b: "Aran",
+          lines: [
+            {
+              scene_no: 1,
+              line_no: 1,
+              speaker: "A",
+              text: "Hi! Is this your first day here too? The line is really long today. Do you know what is good on the menu?",
+              ko_text: "안녕하세요! 오늘 여기 첫날이세요? 오늘 줄이 정말 기네요. 메뉴 중에 뭐가 맛있는지 아세요?",
+              cloze_words: ["first day", "on the menu"],
+              tip: "식당 메뉴 중 맛있는 것을 물을 때 'what is good on the menu'라고 합니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 2,
+              speaker: "B",
+              text: "Hi! I'm new here. You too? I heard everything is good here.",
+              ko_text: "안녕하세요! 저도 여기 처음이에요. 그쪽도요? 여기 음식이 다 맛있다고 들었어요.",
+              cloze_words: ["new here", "I heard"],
+              tip: "학교 식당은 restaurant보다 간단히 here 또는 at this cafeteria가 자연스럽습니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 3,
+              speaker: "A",
+              text: "That's great to hear! Yes, I just started today too. I think I'll try the chicken. What are you going to get?",
+              ko_text: "잘됐네요! 네, 저도 오늘 막 시작했어요. 전 치킨을 먹어볼까 해요. 뭐 드실 거예요?",
+              cloze_words: ["try the chicken", "going to get"],
+              tip: "음식을 주문하거나 고를 때 'get'을 가장 흔하게 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 4,
+              speaker: "B",
+              text: "I don't know yet. Actually, I'm very hungry, so I could eat anything.",
+              ko_text: "아직 모르겠어요. 사실 지금 너무 배고파서 뭐든 다 먹을 수 있어요.",
+              cloze_words: ["don't know yet", "eat anything"],
+              tip: "가리지 않고 뭐든 먹을 수 있다는 뜻일 때는 everything 대신 anything을 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 5,
+              speaker: "A",
+              text: "Haha, me too! I skipped breakfast this morning. By the way, I'm Alex. Do you want to grab a table together after we get our food?",
+              ko_text: "하하, 저도요! 오늘 아침을 걸렀거든요. 그나저나 전 알렉스예요. 음식 받고 나서 같이 자리 잡고 앉을래요?",
+              cloze_words: ["skipped breakfast", "grab a table"],
+              tip: "grab a table: 식당이나 카페에서 자리를 잡다",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 6,
+              speaker: "B",
+              text: "Sure! That sounds great. I'm Aran, nice to meet you.",
+              ko_text: "좋아요! 잘됐네요. 전 아란이에요, 만나서 반가워요.",
+              cloze_words: ["sounds great"],
+              tip: "상대 제안에 흔쾌히 동의할 때 쓰는 핵심 맞장구 표현입니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 7,
+              speaker: "A",
+              text: "Nice to meet you too, Aran! Let's grab our trays and find a seat near the window. Where are you from?",
+              ko_text: "저도 만나서 반가워요, 아란! 식판 챙겨서 창가 쪽 자리 찾아요. 어디서 오셨어요?",
+              cloze_words: ["near the window", "Where are you from"],
+              tip: "grab our trays: 식판을 챙기다",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 8,
+              speaker: "B",
+              text: "I'm from South Korea. How about you?",
+              ko_text: "한국에서 왔어요. 그쪽은요?",
+              cloze_words: ["How about you"],
+              tip: "상대방에게 가볍게 되물을 때는 How about you? 또는 What about you?",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 9,
+              speaker: "A",
+              text: "I'm from Seattle, in the US. Oh, I love Korean food! What are you studying here, Aran?",
+              ko_text: "미국 시애틀에서 왔어요. 오, 저 한식 정말 좋아해요! 여기선 무슨 공부 하세요, 아란?",
+              cloze_words: ["What are you studying"],
+              tip: "전공이나 수강 과정을 물을 때 자주 쓰이는 질문입니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 10,
+              speaker: "B",
+              text: "I'm at Asia Pacific School. What about you?",
+              ko_text: "저는 아시아 퍼시픽 스쿨 과정에 있어요. 그쪽은요?",
+              cloze_words: ["I'm at"],
+              tip: "특정 학교에 소속되어 있을 때는 in보다 전치사 at을 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 11,
+              speaker: "A",
+              text: "Oh, cool! I'm studying business here. Do you have any classes this afternoon?",
+              ko_text: "오, 멋지네요! 전 여기서 경영학을 공부해요. 오늘 오후에 수업 있어요?",
+              cloze_words: ["this afternoon"],
+              tip: "오늘 오후는 today afternoon이 아니라 this afternoon이라고 합니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 12,
+              speaker: "B",
+              text: "No, not yet. I heard classes start tomorrow.",
+              ko_text: "아니요, 아직 없어요. 내일부터 수업이 시작된다고 들었어요.",
+              cloze_words: ["classes start tomorrow"],
+              tip: "수업이 시작된다고 할 때는 classes를 주어로 써서 classes start tomorrow라고 합니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 13,
+              speaker: "A",
+              text: "Oh, nice! Maybe you can explore the campus after lunch. Do you know where your classroom is?",
+              ko_text: "오, 좋네요! 점심 먹고 캠퍼스 구경하면 되겠어요. 강의실 어디인지는 아세요?",
+              cloze_words: ["explore the campus", "where your classroom is"],
+              tip: "간접의문문 어순: 의문사(where) + 주어(your classroom) + 동사(is)",
+              audio_file: ""
+            },
+            {
+              scene_no: 2,
+              line_no: 14,
+              speaker: "B",
+              text: "Not yet. I want to look around the campus after lunch.",
+              ko_text: "아직요. 점심 먹고 캠퍼스를 좀 둘러보려고요.",
+              cloze_words: ["look around"],
+              tip: "look around: (장소를) 둘러보다, 구경하다",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 15,
+              speaker: "A",
+              text: "I have an hour before my afternoon class. I can walk with you and help you find your building if you want.",
+              ko_text: "제 오후 수업 전까지 1시간 여유가 있거든요. 원하시면 같이 걸으면서 건물 찾는 거 도와드릴 수 있어요.",
+              cloze_words: ["walk with you", "if you want"],
+              tip: "상대에게 부담 없이 제안할 때 문장 끝에 if you want를 붙입니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 16,
+              speaker: "B",
+              text: "Really? Thank you! What time does your class start?",
+              ko_text: "정말요? 고마워요! 수업이 몇 시에 시작해요?",
+              cloze_words: ["What time does"],
+              tip: "시작 시각을 물을 때 가장 기본이 되는 의문문 패턴입니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 17,
+              speaker: "A",
+              text: "My class starts at 2:00 p.m., so we have plenty of time! What is the name of the building on your schedule?",
+              ko_text: "제 수업은 오후 2시에 시작해서 시간 넉넉해요! 시간표에 건물 이름이 뭐라고 되어 있어요?",
+              cloze_words: ["plenty of time"],
+              tip: "plenty of time: 충분한 시간, 넉넉한 시간",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 18,
+              speaker: "B",
+              text: "Maybe Building C. Do you know where that is? Is it far from here?",
+              ko_text: "아마 C동일 거예요. 거기가 어디 있는지 아세요? 여기서 멀어요?",
+              cloze_words: ["where that is", "far from here"],
+              tip: "앞에 나온 건물(Building C)을 가리킬 때는 there 대신 that이나 it을 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 19,
+              speaker: "A",
+              text: "Oh, Building C is super close! It only takes about three minutes to walk there. Look, right here is Building C!",
+              ko_text: "오, C동은 엄청 가까워요! 걸어서 3분밖에 안 걸려요. 보세요, 바로 여기가 C동이에요!",
+              cloze_words: ["super close", "takes about three minutes"],
+              tip: "It takes + 시간 + to동사: ~하는 데 시간이 얼마나 걸리다",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 20,
+              speaker: "B",
+              text: "Actually, I'm a little nervous. My English isn't very good yet, and this is my first time in the US, so everything is still new to me.",
+              ko_text: "사실 좀 긴장돼요. 영어도 아직 서툴고 미국에 온 것도 이번이 처음이라 모든 게 다 낯설거든요.",
+              cloze_words: ["a little nervous", "first time in the US", "still new to me"],
+              tip: "처음 방문했을 때는 'This is my first time in + 장소' 패턴을 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 21,
+              speaker: "B",
+              text: "Thank you for saying that. I'm excited about my new campus life. I'm older than most students here, so I don't know what to say to them. But I'm very lucky today because I met a kind person like you.",
+              ko_text: "그렇게 말해줘서 고마워요. 새로운 캠퍼스 생활이 정말 기대돼요. 제가 여기 다른 학생들보다 나이가 좀 있어서 무슨 말을 해야 할지 모르겠거든요. 그래도 오늘 당신처럼 친절한 사람을 만나서 정말 행운이에요.",
+              cloze_words: ["excited about", "what to say", "a kind person like you"],
+              tip: "설레고 기대될 때는 expect 대신 be excited about을 사용합니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 22,
+              speaker: "A",
+              text: "Aww, thank you! Don't worry about age at all. Let's meet in front of the cafeteria around noon tomorrow. Have fun looking around the campus today!",
+              ko_text: "아, 고마워요! 나이는 전혀 신경 쓰지 마세요. 내일 정오쯤에 식당 앞에서 만나요. 오늘 캠퍼스 구경 재미있게 하세요!",
+              cloze_words: ["around noon", "Have fun"],
+              tip: "Have fun + -ing: ~하면서 즐거운 시간 보내다",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 23,
+              speaker: "B",
+              text: "Thank you so much for your help. Good luck with your class. See you tomorrow!",
+              ko_text: "도와줘서 정말 고마워요. 수업 잘 들어요. 내일 봐요!",
+              cloze_words: ["Good luck with"],
+              tip: "상대방의 수업이나 일에 행운을 빌어줄 때 Good luck with ~ 를 씁니다.",
+              audio_file: ""
+            }
+          ]
+        }
+      ],
+      ZH: [
+        {
+          episode_id: "zh_261211_01",
+          category: "이웃 스몰토크",
+          title: "[샘플] 기숙사 이웃 린나와 주말 계획 이야기",
+          scene_desc: "같은 층 이웃 린나(林娜)와 주말 계획 및 평소 좋아하는 소설 장르에 대해 가볍게 대화를 나누는 장면입니다.",
+          speaker_a: "林娜 (린나)",
+          speaker_b: "아란",
+          lines: [
+            {
+              scene_no: 1,
+              line_no: 1,
+              speaker: "A",
+              text: "周末快到了，你有什么打算？准备去哪儿玩吗？",
+              pinyin: "Zhōumò kuài dào le, nǐ yǒu shénme dǎsuàn? Zhǔnbèi qù nǎr wán ma?",
+              ko_text: "주말이 다 되어 가는데 무슨 계획 있어요? 어디 놀러 갈 생각이에요?",
+              cloze_words: ["快到了", "打算"],
+              tip: "快 ~ 了: 곧 ~하게 되다 / 打算: 계획, 의향",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 2,
+              speaker: "B",
+              text: "我打算去图书馆看书。我平时很喜欢看小说。",
+              pinyin: "Wǒ dǎsuàn qù túshūguǎn kànshū. Wǒ píngshí hěn xǐhuan kàn xiǎoshuō.",
+              ko_text: "도서관에 가서 책을 읽으려고 해요. 평소 소설 읽는 걸 정말 좋아하거든요.",
+              cloze_words: ["图书馆", "平时"],
+              tip: "平时: 평소에, 일상적으로",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 3,
+              speaker: "A",
+              text: "真不错！你一般喜欢看什么类型的小说？",
+              pinyin: "Zhēn búcuò! Nǐ yìbān xǐhuan kàn shénme lèixíng de xiǎoshuō?",
+              ko_text: "정말 좋네요! 보통 어떤 장르의 소설을 좋아해요?",
+              cloze_words: ["类型"],
+              tip: "类型 (lèixíng): 유형, 장르",
+              audio_file: ""
+            },
+            {
+              scene_no: 1,
+              line_no: 4,
+              speaker: "B",
+              text: "我小时候喜欢看武侠小说，现在正在看既有武侠又有言情的小说。",
+              pinyin: "Wǒ xiǎoshíhou xǐhuan kàn wǔxiá xiǎoshuō, xiànzài zhèngzài kàn jì yǒu wǔxiá yòu yǒu yánqíng de xiǎoshuō.",
+              ko_text: "어릴 땐 무협 소설을 좋아했고, 지금은 무협과 로맨스가 어우러진 소설을 읽고 있어요.",
+              cloze_words: ["既有", "又有"],
+              tip: "既 A 又 B: A이기도 하고 B이기도 하다 (HSK 4급 핵심 연결어)",
+              audio_file: ""
+            }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * 전역 앱 상태
+     */
+    const state = {
+      data: FALLBACK_DATA,
+      lang: "EN",
+      episodeId: "",
+      mode: "full",         // 'full' | 'mask' | 'cloze' | 'card'
+      maskSpeaker: "B",     // 'B'(내 대사 가리기) | 'A'(상대 대사 가리기)
+      clozeType: "tap",     // 'tap'(터치 확인) | 'type'(타이핑 채점)
+      showPinyin: true,
+      showGlobalKo: true,
+      speed: 1.0,
+      revealedLines: new Set(),
+      revealedClozes: new Set(),
+      typedClozeValues: {},
+      cardIndex: 0,
+      cardRevealed: false,
+      isPlayingAll: false,
+      currentAudio: null
+    };
+
+    /**
+     * 초기화: GitHub JSON 로드 시도 후 화면 렌더링
+     */
+    async function initApp() {
+      const badge = document.getElementById("dataStatusBadge");
+      try {
+        const res = await fetch(`./data/roleplay_data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("JSON not found");
+        const remoteData = await res.json();
+        if (remoteData && (remoteData.EN?.length || remoteData.ZH?.length)) {
+          state.data = remoteData;
+          badge.textContent = "GitHub JSON 연동됨";
+          badge.classList.remove("offline");
+        } else {
+          throw new Error("Empty JSON");
+        }
+      } catch (e) {
+        state.data = FALLBACK_DATA;
+        badge.textContent = "기본 샘플 모드";
+        badge.classList.add("offline");
+      }
+
+      setLanguage("EN");
+    }
+
+    /**
+     * 언어 탭 전환 (EN / ZH)
+     */
+    function setLanguage(lang) {
+      stopPlayback();
+      state.lang = lang;
+
+      document.querySelectorAll(".lang-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const pinyinBtn = document.getElementById("pinyinToggleBtn");
+      pinyinBtn.classList.toggle("hidden", lang !== "ZH");
+
+      populateEpisodeDropdown();
+    }
+
+    /**
+     * 드롭다운 메뉴 채우기
+     */
+    function populateEpisodeDropdown() {
+      const select = document.getElementById("episodeSelect");
+      const episodes = state.data[state.lang] || [];
+      select.innerHTML = "";
+
+      if (episodes.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "등록된 에피소드가 없습니다.";
+        select.appendChild(opt);
+        state.episodeId = "";
+        renderEpisode();
+        return;
+      }
+
+      episodes.forEach(ep => {
+        const opt = document.createElement("option");
+        opt.value = ep.episode_id;
+        const prefix = ep.category ? `[${ep.category}] ` : "";
+        opt.textContent = `${prefix}${ep.title}`;
+        select.appendChild(opt);
+      });
+
+      state.episodeId = episodes[0].episode_id;
+      select.value = state.episodeId;
+      resetProgressState();
+      renderEpisode();
+    }
+
+    function onEpisodeChange() {
+      stopPlayback();
+      state.episodeId = document.getElementById("episodeSelect").value;
+      resetProgressState();
+      renderEpisode();
+    }
+
+    function resetProgressState() {
+      state.revealedLines.clear();
+      state.revealedClozes.clear();
+      state.typedClozeValues = {};
+      state.cardIndex = 0;
+      state.cardRevealed = false;
+    }
+
+    function getCurrentEpisode() {
+      const list = state.data[state.lang] || [];
+      return list.find(ep => ep.episode_id === state.episodeId) || null;
+    }
+
+    /**
+     * 학습 모드 전환
+     */
+    function setMode(mode) {
+      stopPlayback();
+      state.mode = mode;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+
+      renderSubControls();
+      renderMainContent();
+    }
+
+    function renderSubControls() {
+      const box = document.getElementById("subControls");
+      if (state.mode === "mask") {
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <span style="font-weight:700; color:#334155;">가릴 역할:</span>
+          <button class="sub-btn ${state.maskSpeaker === 'B' ? 'active' : ''}" onclick="setMaskSpeaker('B')">내 역할 (B) 가리기</button>
+          <button class="sub-btn ${state.maskSpeaker === 'A' ? 'active' : ''}" onclick="setMaskSpeaker('A')">상대 역할 (A) 가리기</button>
+          <button class="sub-btn" onclick="resetMasking()" style="margin-left:auto;">🔄 다시 모두 가리기</button>
+        `;
+      } else if (state.mode === "cloze") {
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <span style="font-weight:700; color:#334155;">빈칸 방식:</span>
+          <button class="sub-btn ${state.clozeType === 'tap' ? 'active' : ''}" onclick="setClozeType('tap')">👆 터치로 확인</button>
+          <button class="sub-btn ${state.clozeType === 'type' ? 'active' : ''}" onclick="setClozeType('type')">⌨️ 직접 타이핑</button>
+          <button class="sub-btn" onclick="resetCloze()" style="margin-left:auto;">🔄 빈칸 초기화</button>
+        `;
+      } else {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+      }
+    }
+
+    function setMaskSpeaker(sp) {
+      state.maskSpeaker = sp;
+      state.revealedLines.clear();
+      renderSubControls();
+      renderMainContent();
+    }
+
+    function resetMasking() {
+      state.revealedLines.clear();
+      renderMainContent();
+    }
+
+    function setClozeType(type) {
+      state.clozeType = type;
+      state.revealedClozes.clear();
+      state.typedClozeValues = {};
+      renderSubControls();
+      renderMainContent();
+    }
+
+    function resetCloze() {
+      state.revealedClozes.clear();
+      state.typedClozeValues = {};
+      renderMainContent();
+    }
+
+    function togglePinyin() {
+      state.showPinyin = !state.showPinyin;
+      const btn = document.getElementById("pinyinToggleBtn");
+      btn.classList.toggle("active", state.showPinyin);
+      btn.textContent = state.showPinyin ? "병음 ON" : "병음 OFF";
+      renderMainContent();
+    }
+
+    function toggleGlobalKo() {
+      state.showGlobalKo = !state.showGlobalKo;
+      const btn = document.getElementById("koToggleBtn");
+      btn.classList.toggle("active", state.showGlobalKo);
+      btn.textContent = state.showGlobalKo ? "해석 ON" : "해석 OFF";
+      renderMainContent();
+    }
+
+    function setSpeed(speed) {
+      state.speed = speed;
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.speed) === speed);
+      });
+    }
+
+    /**
+     * 에피소드 전체 렌더링
+     */
+    function renderEpisode() {
+      const ep = getCurrentEpisode();
+      const briefingEl = document.getElementById("sceneBriefing");
+      const castEl = document.getElementById("castRow");
+
+      if (!ep) {
+        briefingEl.textContent = "표시할 에피소드가 없습니다.";
+        castEl.innerHTML = "";
+        document.getElementById("mainContent").innerHTML = "";
+        return;
+      }
+
+      briefingEl.textContent = `📝 상황: ${ep.scene_desc || "상황 설명이 없습니다."}`;
+      castEl.innerHTML = `
+        <span class="cast-tag">상대(A): ${escapeHtml(ep.speaker_a || "A")}</span>
+        <span class="cast-tag me">나(B): ${escapeHtml(ep.speaker_b || "B")}</span>
+      `;
+
+      renderSubControls();
+      renderMainContent();
+    }
+
+    function renderMainContent() {
+      const ep = getCurrentEpisode();
+      const container = document.getElementById("mainContent");
+      if (!ep || !ep.lines || ep.lines.length === 0) {
+        container.innerHTML = `<div class="episode-card">등록된 대사가 없습니다.</div>`;
+        return;
+      }
+
+      if (state.mode === "card") {
+        renderQuickCardMode(ep, container);
+        return;
+      }
+
+      let html = `<div class="dialogue-list">`;
+      let lastScene = null;
+
+      ep.lines.forEach((line, idx) => {
+        if (line.scene_no !== lastScene) {
+          lastScene = line.scene_no;
+          html += `<div class="scene-divider">Scene ${line.scene_no}</div>`;
+        }
+
+        const isB = line.speaker === "B";
+        const speakerName = isB ? (ep.speaker_b || "B") : (ep.speaker_a || "A");
+        const isMasked = state.mode === "mask" && line.speaker === state.maskSpeaker && !state.revealedLines.has(idx);
+
+        html += `
+          <article id="line-card-${idx}" class="line-card ${isB ? "speaker-b" : "speaker-a"}">
+            <div class="line-header">
+              <span class="speaker-badge">
+                ${escapeHtml(speakerName)}
+                ${isB ? '<span class="me-pill">내 대사</span>' : ""}
+              </span>
+              <div class="line-actions">
+                ${isMasked ? `<button class="icon-btn" onclick="revealMaskedLine(${idx})">👁️ 정답 보기</button>` : ""}
+                <button class="icon-btn" onclick="playSingleLine(${idx})">🔊 듣기</button>
+              </div>
+            </div>
+        `;
+
+        if (isMasked) {
+          html += `
+            <div class="mask-box" onclick="revealMaskedLine(${idx})">
+              <div class="mask-ko-prompt">${escapeHtml(line.ko_text)}</div>
+              <span class="mask-hint">👆 위 한글 뜻을 보고 직접 말한 뒤 터치해서 원문 확인</span>
+            </div>
+          `;
+        } else {
+          if (state.mode === "cloze") {
+            html += `<div class="target-text">${buildClozeHtml(line, idx)}</div>`;
+          } else {
+            html += `<div class="target-text">${escapeHtml(line.text)}</div>`;
+          }
+
+          if (state.lang === "ZH" && state.showPinyin && line.pinyin) {
+            html += `<div class="pinyin-text">${escapeHtml(line.pinyin)}</div>`;
+          }
+
+          if (state.showGlobalKo && line.ko_text) {
+            html += `<div class="ko-text">${escapeHtml(line.ko_text)}</div>`;
+          }
+
+          if (line.tip) {
+            html += `<div class="tip-box">💡 <strong>포인트:</strong> ${escapeHtml(line.tip)}</div>`;
+          }
+        }
+
+        html += `</article>`;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function revealMaskedLine(idx) {
+      state.revealedLines.add(idx);
+      renderMainContent();
+      playSingleLine(idx);
+    }
+
+    /**
+     * 빈칸 채우기 HTML 생성기
+     */
+    function buildClozeHtml(line, lineIdx) {
+      const text = line.text || "";
+      const targets = Array.isArray(line.cloze_words) ? line.cloze_words.filter(Boolean) : [];
+      if (targets.length === 0) return escapeHtml(text);
+
+      // 긴 구문부터 매칭하도록 정렬 후 정규식 결합
+      const sorted = [...targets].sort((a, b) => b.length - a.length);
+      const pattern = new RegExp(`(${sorted.map(escapeRegex).join("|")})`, "gi");
+      const parts = text.split(pattern);
+
+      let blankCounter = 0;
+      return parts.map(part => {
+        if (!part) return "";
+        const isMatch = sorted.some(t => t.toLowerCase() === part.toLowerCase());
+        if (!isMatch) return escapeHtml(part);
+
+        const key = `${lineIdx}_${blankCounter++}`;
+        if (state.clozeType === "tap") {
+          const isRev = state.revealedClozes.has(key);
+          return `<button class="cloze-blank-btn ${isRev ? "revealed" : ""}" onclick="toggleClozeTap('${key}')">${
+            isRev ? escapeHtml(part) : " ? "
+          }</button>`;
+        } else {
+          const savedVal = state.typedClozeValues[key] || "";
+          const normUser = normalizeAnswer(savedVal);
+          const normAns = normalizeAnswer(part);
+          let statusClass = "";
+          if (savedVal.trim().length > 0) {
+            statusClass = normUser === normAns ? "correct" : "wrong";
+          }
+          const widthCh = Math.max(part.length + 2, 8);
+          return `<input
+            type="text"
+            class="cloze-input ${statusClass}"
+            style="width:${widthCh}ch;"
+            value="${escapeHtml(savedVal)}"
+            data-answer="${escapeHtml(part)}"
+            placeholder="..."
+            onchange="onClozeInput('${key}', this)"
+            onkeyup="if(event.key==='Enter') onClozeInput('${key}', this)"
+          />`;
+        }
+      }).join("");
+    }
+
+    function toggleClozeTap(key) {
+      if (state.revealedClozes.has(key)) {
+        state.revealedClozes.delete(key);
+      } else {
+        state.revealedClozes.add(key);
+      }
+      renderMainContent();
+    }
+
+    function onClozeInput(key, inputEl) {
+      state.typedClozeValues[key] = inputEl.value;
+      const isRight = normalizeAnswer(inputEl.value) === normalizeAnswer(inputEl.dataset.answer);
+      inputEl.classList.remove("correct", "wrong");
+      if (inputEl.value.trim().length > 0) {
+        inputEl.classList.add(isRight ? "correct" : "wrong");
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[.,!?;:'"’]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /**
+     * 1문장 집중 카드 모드
+     */
+    function renderQuickCardMode(ep, container) {
+      const total = ep.lines.length;
+      if (state.cardIndex >= total) state.cardIndex = 0;
+      const line = ep.lines[state.cardIndex];
+      const speakerName = line.speaker === "B" ? `${ep.speaker_b || "B"} (내 대사)` : `${ep.speaker_a || "A"} (상대역)`;
+
+      container.innerHTML = `
+        <div class="flashcard-wrap">
+          <div class="fc-counter">Scene ${line.scene_no} · 문장 ${state.cardIndex + 1} / ${total}</div>
+          <div class="fc-speaker">${escapeHtml(speakerName)}</div>
+          <div class="fc-ko">${escapeHtml(line.ko_text)}</div>
+
+          ${
+            state.cardRevealed
+              ? `
+                <div class="fc-answer-box">
+                  <div class="fc-target">${escapeHtml(line.text)}</div>
+                  ${state.lang === "ZH" && state.showPinyin && line.pinyin ? `<div class="pinyin-text">${escapeHtml(line.pinyin)}</div>` : ""}
+                  ${line.tip ? `<div class="tip-box" style="text-align:left; margin-top:10px;">💡 <strong>포인트:</strong> ${escapeHtml(line.tip)}</div>` : ""}
+                </div>
+              `
+              : `<div style="margin-bottom:18px; font-size:0.85rem; color:#64748b;">먼저 위 한글 뜻을 보고 소리로 말해본 뒤 정답을 확인하세요.</div>`
+          }
+
+          <div class="fc-nav">
+            <button class="fc-btn" onclick="moveCard(-1)">◀ 이전</button>
+            <button class="fc-btn primary" onclick="revealAndPlayCard()">${state.cardRevealed ? "🔊 다시 듣기" : "👁️ 정답 확인 + 듣기"}</button>
+            <button class="fc-btn" onclick="moveCard(1)">다음 ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealAndPlayCard() {
+      state.cardRevealed = true;
+      renderMainContent();
+      playSingleLine(state.cardIndex);
+    }
+
+    function moveCard(delta) {
+      stopPlayback();
+      const ep = getCurrentEpisode();
+      if (!ep) return;
+      const total = ep.lines.length;
+      state.cardIndex = (state.cardIndex + delta + total) % total;
+      state.cardRevealed = false;
+      renderMainContent();
+    }
+
+    /**
+     * 오디오 재생 엔진 (GitHub WAV 우선 -> 실패 시 브라우저 TTS 자동 폴백)
+     */
+    function stopPlayback() {
+      state.isPlayingAll = false;
+      updatePlayAllButton();
+
+      if (state.currentAudio) {
+        state.currentAudio.pause();
+        state.currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll(".line-card.is-playing").forEach(el => el.classList.remove("is-playing"));
+    }
+
+    function playSingleLine(idx) {
+      stopPlayback();
+      const ep = getCurrentEpisode();
+      if (!ep || !ep.lines[idx]) return;
+      playLineAudio(ep.lines[idx], idx, () => {
+        clearLineHighlight(idx);
+      });
+    }
+
+    function togglePlayAll() {
+      if (state.isPlayingAll) {
+        stopPlayback();
+        return;
+      }
+      const ep = getCurrentEpisode();
+      if (!ep || !ep.lines.length) return;
+
+      state.isPlayingAll = true;
+      updatePlayAllButton();
+      playSequenceFrom(0);
+    }
+
+    function playSequenceFrom(idx) {
+      if (!state.isPlayingAll) return;
+      const ep = getCurrentEpisode();
+      if (!ep || idx >= ep.lines.length) {
+        stopPlayback();
+        return;
+      }
+
+      playLineAudio(ep.lines[idx], idx, () => {
+        clearLineHighlight(idx);
+        if (!state.isPlayingAll) return;
+        const pauseMs = document.getElementById("shadowPauseCheck").checked ? 2000 : 350;
+        setTimeout(() => {
+          playSequenceFrom(idx + 1);
+        }, pauseMs);
+      });
+    }
+
+    function playLineAudio(line, idx, onEnded) {
+      highlightLine(idx);
+
+      if (line.audio_file) {
+        const folder = state.lang.toLowerCase();
+        const audioUrl = `./audio/${folder}/${line.audio_file}`;
+        const audio = new Audio(audioUrl);
+        audio.playbackRate = state.speed;
+        state.currentAudio = audio;
+
+        let fallbackTriggered = false;
+        const triggerFallback = () => {
+          if (fallbackTriggered) return;
+          fallbackTriggered = true;
+          speakBrowserTts(line.text, state.lang, line.speaker, onEnded);
+        };
+
+        audio.onended = () => {
+          state.currentAudio = null;
+          if (onEnded) onEnded();
+        };
+        audio.onerror = triggerFallback;
+        audio.play().catch(triggerFallback);
+      } else {
+        speakBrowserTts(line.text, state.lang, line.speaker, onEnded);
+      }
+    }
+
+    function speakBrowserTts(text, lang, speaker, onEnded) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnded) onEnded();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "ZH" ? "zh-CN" : "en-US";
+      utter.rate = state.speed;
+      // A(남성)와 B(여성) 화자 구분을 위한 피치 차등 적용
+      utter.pitch = speaker === "A" ? 0.92 : 1.08;
+
+      const voices = window.speechSynthesis.getVoices();
+      const langPrefix = lang === "ZH" ? "zh" : "en";
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix));
+      if (matchedVoice) {
+        utter.voice = matchedVoice;
+      }
+
+      utter.onend = () => {
+        if (onEnded) onEnded();
+      };
+      utter.onerror = () => {
+        if (onEnded) onEnded();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function highlightLine(idx) {
+      document.querySelectorAll(".line-card.is-playing").forEach(el => el.classList.remove("is-playing"));
+      const card = document.getElementById(`line-card-${idx}`);
+      if (card) {
+        card.classList.add("is-playing");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function clearLineHighlight(idx) {
+      const card = document.getElementById(`line-card-${idx}`);
+      if (card) card.classList.remove("is-playing");
+    }
+
+    function updatePlayAllButton() {
+      const btn = document.getElementById("playAllBtn");
+      if (state.isPlayingAll) {
+        btn.classList.add("playing");
+        btn.textContent = "⏹ 전체 정지";
+      } else {
+        btn.classList.remove("playing");
+        btn.textContent = "▶ 전체 듣기";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
