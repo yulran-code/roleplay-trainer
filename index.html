@@ -49,7 +49,6 @@
       padding: 14px;
     }
 
-    /* Header & Language Tabs */
     .header {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -148,7 +147,6 @@
       color: #ffffff;
     }
 
-    /* Episode Selector & Briefing */
     .episode-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -214,7 +212,6 @@
       color: var(--primary);
     }
 
-    /* Sticky Control Bar */
     .sticky-controls {
       position: sticky;
       top: 8px;
@@ -349,7 +346,6 @@
       user-select: none;
     }
 
-    /* Dialogue Stream */
     .scene-divider {
       display: flex;
       align-items: center;
@@ -425,6 +421,20 @@
       border-radius: 5px;
     }
 
+    .audio-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .audio-tag.mp3 {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
     .line-actions {
       display: flex;
       gap: 6px;
@@ -487,7 +497,6 @@
       color: var(--primary);
     }
 
-    /* Role Masking Box */
     .mask-box {
       background: #ffffff;
       border: 1.5px dashed var(--primary);
@@ -519,7 +528,6 @@
       border-radius: 6px;
     }
 
-    /* Cloze Drill Elements */
     .cloze-blank-btn {
       display: inline-block;
       min-width: 72px;
@@ -571,7 +579,6 @@
       color: var(--danger);
     }
 
-    /* Quick Card Mode */
     .flashcard-wrap {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -665,7 +672,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- 상단 헤더 & 언어 전환 탭 -->
     <header class="header">
       <div class="header-top">
         <h1 class="app-title">🎭 Roleplay Trainer</h1>
@@ -685,7 +691,6 @@
       </div>
     </header>
 
-    <!-- 에피소드 드롭다운 & 상황 설명 -->
     <section class="episode-card">
       <label for="episodeSelect" class="select-label">📚 암기할 롤플레잉 에피소드 선택</label>
       <select id="episodeSelect" class="episode-select" onchange="onEpisodeChange()"></select>
@@ -694,7 +699,6 @@
       <div id="castRow" class="cast-row"></div>
     </section>
 
-    <!-- 학습 모드 & 오디오 컨트롤 바 -->
     <section class="sticky-controls">
       <div class="mode-tabs">
         <button class="mode-btn active" data-mode="full" onclick="setMode('full')">📖 전체보기</button>
@@ -703,10 +707,8 @@
         <button class="mode-btn" data-mode="card" onclick="setMode('card')">🃏 1문장집중</button>
       </div>
 
-      <!-- 모드별 보조 컨트롤 -->
       <div id="subControls" class="sub-controls hidden"></div>
 
-      <!-- 오디오 컨트롤 -->
       <div class="audio-bar">
         <button id="playAllBtn" class="play-all-btn" onclick="togglePlayAll()">▶ 전체 듣기</button>
 
@@ -725,16 +727,12 @@
       </div>
     </section>
 
-    <!-- 메인 대화 / 학습 영역 -->
     <main id="mainContent"></main>
   </div>
 
   <script>
-    /**
-     * 내장 기본 샘플 데이터 (GitHub JSON 업로드 전에도 즉시 실행 가능)
-     */
     const FALLBACK_DATA = {
-      updated_at: "2026-12-11T11:00:00.000Z",
+      updated_at: "2026-12-11T11:20:00.000Z",
       EN: [
         {
           episode_id: "en_261211_01",
@@ -751,7 +749,7 @@
               text: "Hi! Is this your first day here too? The line is really long today. Do you know what is good on the menu?",
               ko_text: "안녕하세요! 오늘 여기 첫날이세요? 오늘 줄이 정말 기네요. 메뉴 중에 뭐가 맛있는지 아세요?",
               cloze_words: ["first day", "on the menu"],
-              tip: "식당 메뉴 중 맛있는 것을 물을 때 'what is good on the menu'라고 합니다.",
+              tip: "식당 메뉴 중 맛있는 것을 물을 때 what is good on the menu라고 합니다.",
               audio_file: ""
             },
             {
@@ -771,7 +769,7 @@
               text: "That's great to hear! Yes, I just started today too. I think I'll try the chicken. What are you going to get?",
               ko_text: "잘됐네요! 네, 저도 오늘 막 시작했어요. 전 치킨을 먹어볼까 해요. 뭐 드실 거예요?",
               cloze_words: ["try the chicken", "going to get"],
-              tip: "음식을 주문하거나 고를 때 'get'을 가장 흔하게 씁니다.",
+              tip: "음식을 주문하거나 고를 때 get을 가장 흔하게 씁니다.",
               audio_file: ""
             },
             {
@@ -808,9 +806,9 @@
               scene_no: 2,
               line_no: 7,
               speaker: "A",
-              text: "Nice to meet you too, Aran! Let's grab our trays and find a seat near the window. Where are you from?",
-              ko_text: "저도 만나서 반가워요, 아란! 식판 챙겨서 창가 쪽 자리 찾아요. 어디서 오셨어요?",
-              cloze_words: ["near the window", "Where are you from"],
+              text: "Nice to meet you too, Aran! Oh, look, it's finally our turn. Let's grab our trays and find a seat near the window. Where are you from?",
+              ko_text: "저도 만나서 반가워요, 아란! 어, 드디어 우리 차례네요. 식판 챙겨서 창가 쪽 자리 찾아요. 어디서 오셨어요?",
+              cloze_words: ["grab our trays", "near the window"],
               tip: "grab our trays: 식판을 챙기다",
               audio_file: ""
             },
@@ -828,8 +826,8 @@
               scene_no: 2,
               line_no: 9,
               speaker: "A",
-              text: "I'm from Seattle, in the US. Oh, I love Korean food! What are you studying here, Aran?",
-              ko_text: "미국 시애틀에서 왔어요. 오, 저 한식 정말 좋아해요! 여기선 무슨 공부 하세요, 아란?",
+              text: "I'm from Seattle, in the US. Oh, I love Korean food! I tried bibimbap last week and it was amazing. What are you studying here, Aran?",
+              ko_text: "미국 시애틀에서 왔어요. 오, 저 한식 정말 좋아해요! 지난주에 비빔밥 먹어봤는데 최고였어요. 여기선 무슨 공부 하세요, 아란?",
               cloze_words: ["What are you studying"],
               tip: "전공이나 수강 과정을 물을 때 자주 쓰이는 질문입니다.",
               audio_file: ""
@@ -848,7 +846,7 @@
               scene_no: 2,
               line_no: 11,
               speaker: "A",
-              text: "Oh, cool! I'm studying business here. Do you have any classes this afternoon?",
+              text: "Oh, cool! That sounds really interesting. I'm studying business here. Do you have any classes this afternoon?",
               ko_text: "오, 멋지네요! 전 여기서 경영학을 공부해요. 오늘 오후에 수업 있어요?",
               cloze_words: ["this afternoon"],
               tip: "오늘 오후는 today afternoon이 아니라 this afternoon이라고 합니다.",
@@ -868,8 +866,8 @@
               scene_no: 2,
               line_no: 13,
               speaker: "A",
-              text: "Oh, nice! Maybe you can explore the campus after lunch. Do you know where your classroom is?",
-              ko_text: "오, 좋네요! 점심 먹고 캠퍼스 구경하면 되겠어요. 강의실 어디인지는 아세요?",
+              text: "Oh, nice! You have a free afternoon today. Maybe you can explore the campus after lunch. Do you know where your classroom is?",
+              ko_text: "오, 좋네요! 오늘 오후엔 자유 시간이네요. 점심 먹고 캠퍼스 구경하면 되겠어요. 강의실 어디인지는 아세요?",
               cloze_words: ["explore the campus", "where your classroom is"],
               tip: "간접의문문 어순: 의문사(where) + 주어(your classroom) + 동사(is)",
               audio_file: ""
@@ -885,17 +883,17 @@
               audio_file: ""
             },
             {
-              scene_no: 3,
+              scene_no: 2,
               line_no: 15,
               speaker: "A",
-              text: "I have an hour before my afternoon class. I can walk with you and help you find your building if you want.",
-              ko_text: "제 오후 수업 전까지 1시간 여유가 있거든요. 원하시면 같이 걸으면서 건물 찾는 거 도와드릴 수 있어요.",
+              text: "That's a great idea! I have an hour before my afternoon class. I can walk with you and help you find your building if you want.",
+              ko_text: "좋은 생각이에요! 제 오후 수업 전까지 1시간 여유가 있거든요. 원하시면 같이 걸으면서 건물 찾는 거 도와드릴 수 있어요.",
               cloze_words: ["walk with you", "if you want"],
               tip: "상대에게 부담 없이 제안할 때 문장 끝에 if you want를 붙입니다.",
               audio_file: ""
             },
             {
-              scene_no: 3,
+              scene_no: 2,
               line_no: 16,
               speaker: "B",
               text: "Really? Thank you! What time does your class start?",
@@ -908,15 +906,35 @@
               scene_no: 3,
               line_no: 17,
               speaker: "A",
-              text: "My class starts at 2:00 p.m., so we have plenty of time! What is the name of the building on your schedule?",
-              ko_text: "제 수업은 오후 2시에 시작해서 시간 넉넉해요! 시간표에 건물 이름이 뭐라고 되어 있어요?",
-              cloze_words: ["plenty of time"],
+              text: "My class starts at 2:00 p.m., so we have plenty of time! Let's finish our lunch first. Do you have your schedule or a campus map on your phone?",
+              ko_text: "제 수업은 오후 2시에 시작해서 시간 넉넉해요! 일단 점심부터 마저 먹어요. 휴대폰에 시간표나 캠퍼스 지도 있어요?",
+              cloze_words: ["plenty of time", "on your phone"],
               tip: "plenty of time: 충분한 시간, 넉넉한 시간",
               audio_file: ""
             },
             {
               scene_no: 3,
               line_no: 18,
+              speaker: "B",
+              text: "That's great. I have my schedule and a campus map on my phone.",
+              ko_text: "잘됐네요. 휴대폰에 시간표랑 캠퍼스 지도 둘 다 있어요.",
+              cloze_words: ["schedule and a campus map"],
+              tip: "시간표와 지도를 함께 말할 때 schedule and a campus map으로 연결합니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 19,
+              speaker: "A",
+              text: "Awesome! Let's take our trays back and head outside. Show me your map, and we can find your building together. What is the name of the building on your schedule?",
+              ko_text: "좋아요! 식판 반납하고 밖으로 나가요. 지도 보여주시면 같이 건물 찾아봐요. 시간표에 건물 이름이 뭐라고 되어 있어요?",
+              cloze_words: ["head outside"],
+              tip: "head outside: 밖으로 나가다",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 20,
               speaker: "B",
               text: "Maybe Building C. Do you know where that is? Is it far from here?",
               ko_text: "아마 C동일 거예요. 거기가 어디 있는지 아세요? 여기서 멀어요?",
@@ -926,27 +944,37 @@
             },
             {
               scene_no: 3,
-              line_no: 19,
+              line_no: 21,
               speaker: "A",
-              text: "Oh, Building C is super close! It only takes about three minutes to walk there. Look, right here is Building C!",
-              ko_text: "오, C동은 엄청 가까워요! 걸어서 3분밖에 안 걸려요. 보세요, 바로 여기가 C동이에요!",
+              text: "Oh, Building C is super close! Look over there behind the big library. It only takes about three minutes to walk there. Let's walk over together so you know the way!",
+              ko_text: "오, C동은 엄청 가까워요! 저기 큰 도서관 뒤쪽 보세요. 걸어서 3분밖에 안 걸려요. 길 익히실 수 있게 같이 걸어가요!",
               cloze_words: ["super close", "takes about three minutes"],
               tip: "It takes + 시간 + to동사: ~하는 데 시간이 얼마나 걸리다",
               audio_file: ""
             },
             {
               scene_no: 3,
-              line_no: 20,
+              line_no: 22,
               speaker: "B",
-              text: "Actually, I'm a little nervous. My English isn't very good yet, and this is my first time in the US, so everything is still new to me.",
-              ko_text: "사실 좀 긴장돼요. 영어도 아직 서툴고 미국에 온 것도 이번이 처음이라 모든 게 다 낯설거든요.",
+              text: "Wow, good. Actually, I'm a little nervous. My English isn't very good yet, and this is my first time in the US, so everything is still new to me.",
+              ko_text: "와, 다행이다. 사실 좀 긴장돼요. 영어도 아직 서툴고 미국에 온 것도 이번이 처음이라 모든 게 다 낯설거든요.",
               cloze_words: ["a little nervous", "first time in the US", "still new to me"],
-              tip: "처음 방문했을 때는 'This is my first time in + 장소' 패턴을 씁니다.",
+              tip: "처음 방문했을 때는 This is my first time in + 장소 패턴을 씁니다.",
               audio_file: ""
             },
             {
               scene_no: 3,
-              line_no: 21,
+              line_no: 23,
+              speaker: "A",
+              text: "Hey, don't worry at all! Your English is really easy to understand. Everyone here is super friendly, so you'll feel comfortable soon. Look, right here is Building C!",
+              ko_text: "에이, 전혀 걱정 마세요! 영어 정말 알아듣기 쉬운데요. 여기 사람들 다 엄청 친절해서 금방 편해지실 거예요. 보세요, 바로 여기가 C동이에요!",
+              cloze_words: ["don't worry at all", "easy to understand"],
+              tip: "don't worry at all: 전혀 걱정하지 마세요",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 24,
               speaker: "B",
               text: "Thank you for saying that. I'm excited about my new campus life. I'm older than most students here, so I don't know what to say to them. But I'm very lucky today because I met a kind person like you.",
               ko_text: "그렇게 말해줘서 고마워요. 새로운 캠퍼스 생활이 정말 기대돼요. 제가 여기 다른 학생들보다 나이가 좀 있어서 무슨 말을 해야 할지 모르겠거든요. 그래도 오늘 당신처럼 친절한 사람을 만나서 정말 행운이에요.",
@@ -956,22 +984,52 @@
             },
             {
               scene_no: 3,
-              line_no: 22,
+              line_no: 25,
               speaker: "A",
-              text: "Aww, thank you! Don't worry about age at all. Let's meet in front of the cafeteria around noon tomorrow. Have fun looking around the campus today!",
-              ko_text: "아, 고마워요! 나이는 전혀 신경 쓰지 마세요. 내일 정오쯤에 식당 앞에서 만나요. 오늘 캠퍼스 구경 재미있게 하세요!",
+              text: "Aww, thank you! Don't worry about age at all. People of all ages study here, and everyone just wants to make friends. I have to head to my class soon, so let's get coffee after class tomorrow!",
+              ko_text: "아, 고마워요! 나이는 전혀 신경 쓰지 마세요. 여긴 다양한 연령대 사람들이 공부하고, 다들 친구 사귀고 싶어 해요. 전 곧 수업 가야 해서, 내일 수업 끝나고 같이 커피 마셔요!",
+              cloze_words: ["make friends", "head to my class"],
+              tip: "head to ~: ~로 향하다, 가다",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 26,
+              speaker: "B",
+              text: "Thank you so much for your help. Good luck with your class. See you tomorrow!",
+              ko_text: "도와줘서 정말 고마워요. 수업 잘 들어요. 내일 봐요!",
+              cloze_words: ["Good luck with"],
+              tip: "상대방의 수업이나 일에 행운을 빌어줄 때 Good luck with ~ 를 씁니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 27,
+              speaker: "A",
+              text: "You're very welcome, Aran! Let's meet in front of the cafeteria around noon tomorrow. Have fun looking around the campus today. See you tomorrow!",
+              ko_text: "천만에요, 아란! 내일 정오쯤에 식당 앞에서 만나요. 오늘 캠퍼스 구경 재미있게 하세요. 내일 봐요!",
               cloze_words: ["around noon", "Have fun"],
               tip: "Have fun + -ing: ~하면서 즐거운 시간 보내다",
               audio_file: ""
             },
             {
               scene_no: 3,
-              line_no: 23,
+              line_no: 28,
               speaker: "B",
-              text: "Thank you so much for your help. Good luck with your class. See you tomorrow!",
-              ko_text: "도와줘서 정말 고마워요. 수업 잘 들어요. 내일 봐요!",
-              cloze_words: ["Good luck with"],
-              tip: "상대방의 수업이나 일에 행운을 빌어줄 때 Good luck with ~ 를 씁니다.",
+              text: "Okay, I'll see you tomorrow. Have a great afternoon!",
+              ko_text: "네, 내일 봐요. 즐거운 오후 보내세요!",
+              cloze_words: ["Have a great afternoon"],
+              tip: "오후에 헤어질 때 건네는 다정한 작별 인사입니다.",
+              audio_file: ""
+            },
+            {
+              scene_no: 3,
+              line_no: 29,
+              speaker: "A",
+              text: "Thanks, Aran! You have a great afternoon too. Good luck exploring the campus! Bye!",
+              ko_text: "고마워요, 아란! 아란도 즐거운 오후 보내고, 캠퍼스 탐방 잘해요! 안녕!",
+              cloze_words: ["Good luck exploring"],
+              tip: "Good luck + -ing: ~하는 데 행운을 빌어 / 잘해!",
               audio_file: ""
             }
           ]
@@ -1035,16 +1093,13 @@
       ]
     };
 
-    /**
-     * 전역 앱 상태
-     */
     const state = {
       data: FALLBACK_DATA,
       lang: "EN",
       episodeId: "",
-      mode: "full",         // 'full' | 'mask' | 'cloze' | 'card'
-      maskSpeaker: "B",     // 'B'(내 대사 가리기) | 'A'(상대 대사 가리기)
-      clozeType: "tap",     // 'tap'(터치 확인) | 'type'(타이핑 채점)
+      mode: "full",
+      maskSpeaker: "B",
+      clozeType: "tap",
       showPinyin: true,
       showGlobalKo: true,
       speed: 1.0,
@@ -1057,9 +1112,6 @@
       currentAudio: null
     };
 
-    /**
-     * 초기화: GitHub JSON 로드 시도 후 화면 렌더링
-     */
     async function initApp() {
       const badge = document.getElementById("dataStatusBadge");
       try {
@@ -1082,9 +1134,6 @@
       setLanguage("EN");
     }
 
-    /**
-     * 언어 탭 전환 (EN / ZH)
-     */
     function setLanguage(lang) {
       stopPlayback();
       state.lang = lang;
@@ -1099,9 +1148,6 @@
       populateEpisodeDropdown();
     }
 
-    /**
-     * 드롭다운 메뉴 채우기
-     */
     function populateEpisodeDropdown() {
       const select = document.getElementById("episodeSelect");
       const episodes = state.data[state.lang] || [];
@@ -1151,9 +1197,6 @@
       return list.find(ep => ep.episode_id === state.episodeId) || null;
     }
 
-    /**
-     * 학습 모드 전환
-     */
     function setMode(mode) {
       stopPlayback();
       state.mode = mode;
@@ -1239,9 +1282,6 @@
       });
     }
 
-    /**
-     * 에피소드 전체 렌더링
-     */
     function renderEpisode() {
       const ep = getCurrentEpisode();
       const briefingEl = document.getElementById("sceneBriefing");
@@ -1289,6 +1329,7 @@
         const isB = line.speaker === "B";
         const speakerName = isB ? (ep.speaker_b || "B") : (ep.speaker_a || "A");
         const isMasked = state.mode === "mask" && line.speaker === state.maskSpeaker && !state.revealedLines.has(idx);
+        const hasAudioFile = Boolean(line.audio_file && line.audio_file.trim());
 
         html += `
           <article id="line-card-${idx}" class="line-card ${isB ? "speaker-b" : "speaker-a"}">
@@ -1296,6 +1337,7 @@
               <span class="speaker-badge">
                 ${escapeHtml(speakerName)}
                 ${isB ? '<span class="me-pill">내 대사</span>' : ""}
+                <span class="audio-tag ${hasAudioFile ? "mp3" : ""}">${hasAudioFile ? "MP3" : "TTS"}</span>
               </span>
               <div class="line-actions">
                 ${isMasked ? `<button class="icon-btn" onclick="revealMaskedLine(${idx})">👁️ 정답 보기</button>` : ""}
@@ -1344,15 +1386,11 @@
       playSingleLine(idx);
     }
 
-    /**
-     * 빈칸 채우기 HTML 생성기
-     */
     function buildClozeHtml(line, lineIdx) {
       const text = line.text || "";
       const targets = Array.isArray(line.cloze_words) ? line.cloze_words.filter(Boolean) : [];
       if (targets.length === 0) return escapeHtml(text);
 
-      // 긴 구문부터 매칭하도록 정렬 후 정규식 결합
       const sorted = [...targets].sort((a, b) => b.length - a.length);
       const pattern = new RegExp(`(${sorted.map(escapeRegex).join("|")})`, "gi");
       const parts = text.split(pattern);
@@ -1418,9 +1456,6 @@
         .trim();
     }
 
-    /**
-     * 1문장 집중 카드 모드
-     */
     function renderQuickCardMode(ep, container) {
       const total = ep.lines.length;
       if (state.cardIndex >= total) state.cardIndex = 0;
@@ -1471,7 +1506,10 @@
     }
 
     /**
-     * 오디오 재생 엔진 (GitHub WAV 우선 -> 실패 시 브라우저 TTS 자동 폴백)
+     * 오디오 재생 엔진:
+     * 1순위: .mp3 파일 우선 재생 (audio_file이 .wav로 적혀 있어도 .mp3를 먼저 시도)
+     * 2순위: 지정된 파일명 그대로 재시도 (기존 .wav 호환)
+     * 3순위: 파일 미존재 시 브라우저 내장 TTS 자동 폴백
      */
     function stopPlayback() {
       state.isPlayingAll = false;
@@ -1530,29 +1568,46 @@
     function playLineAudio(line, idx, onEnded) {
       highlightLine(idx);
 
-      if (line.audio_file) {
-        const folder = state.lang.toLowerCase();
-        const audioUrl = `./audio/${folder}/${line.audio_file}`;
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = state.speed;
-        state.currentAudio = audio;
-
-        let fallbackTriggered = false;
-        const triggerFallback = () => {
-          if (fallbackTriggered) return;
-          fallbackTriggered = true;
-          speakBrowserTts(line.text, state.lang, line.speaker, onEnded);
-        };
-
-        audio.onended = () => {
-          state.currentAudio = null;
-          if (onEnded) onEnded();
-        };
-        audio.onerror = triggerFallback;
-        audio.play().catch(triggerFallback);
-      } else {
+      const rawFile = String(line.audio_file || "").trim();
+      if (!rawFile) {
         speakBrowserTts(line.text, state.lang, line.speaker, onEnded);
+        return;
       }
+
+      const folder = state.lang.toLowerCase();
+      const mp3File = rawFile.replace(/\.wav$/i, ".mp3");
+      const candidates = mp3File === rawFile ? [mp3File] : [mp3File, rawFile];
+
+      tryPlayAudioCandidates(candidates, 0, folder, line, onEnded);
+    }
+
+    function tryPlayAudioCandidates(candidates, attemptIdx, folder, line, onEnded) {
+      if (attemptIdx >= candidates.length) {
+        speakBrowserTts(line.text, state.lang, line.speaker, onEnded);
+        return;
+      }
+
+      const audioUrl = `./audio/${folder}/${candidates[attemptIdx]}`;
+      const audio = new Audio(audioUrl);
+      audio.playbackRate = state.speed;
+      state.currentAudio = audio;
+
+      let handled = false;
+      const handleFailure = () => {
+        if (handled) return;
+        handled = true;
+        state.currentAudio = null;
+        tryPlayAudioCandidates(candidates, attemptIdx + 1, folder, line, onEnded);
+      };
+
+      audio.onended = () => {
+        if (handled) return;
+        handled = true;
+        state.currentAudio = null;
+        if (onEnded) onEnded();
+      };
+      audio.onerror = handleFailure;
+      audio.play().catch(handleFailure);
     }
 
     function speakBrowserTts(text, lang, speaker, onEnded) {
@@ -1565,7 +1620,6 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang === "ZH" ? "zh-CN" : "en-US";
       utter.rate = state.speed;
-      // A(남성)와 B(여성) 화자 구분을 위한 피치 차등 적용
       utter.pitch = speaker === "A" ? 0.92 : 1.08;
 
       const voices = window.speechSynthesis.getVoices();
