@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:30:30.893Z",
+  "updated_at": "2026-12-14T03:32:57.865Z",
   "EN": [
     {
       "episode_id": "en_261211_01",
@@ -97,7 +97,7 @@
             "near the window"
           ],
           "tip": "grab our trays: 식판을 챙기다",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s02_07.mp3"
         },
         {
           "scene_no": 2,
@@ -157,7 +157,7 @@
             "classes start tomorrow"
           ],
           "tip": "수업이 시작된다고 할 때는 classes를 주어로 써서 classes start tomorrow라고 합니다.",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s02_12.mp3"
         },
         {
           "scene_no": 2,
@@ -170,7 +170,7 @@
             "where your classroom is"
           ],
           "tip": "간접의문문 어순: 의문사(where) + 주어(your classroom) + 동사(is)",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s02_13.mp3"
         },
         {
           "scene_no": 2,
@@ -207,7 +207,7 @@
             "What time does"
           ],
           "tip": "시작 시각을 물을 때 가장 기본이 되는 의문문 패턴입니다.",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s02_16.mp3"
         },
         {
           "scene_no": 3,
@@ -232,7 +232,7 @@
             "schedule and a campus map"
           ],
           "tip": "시간표와 지도를 함께 말할 때 schedule and a campus map으로 연결합니다.",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_18.mp3"
         },
         {
           "scene_no": 3,
@@ -244,7 +244,7 @@
             "head outside"
           ],
           "tip": "head outside: 밖으로 나가다",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_19.mp3"
         },
         {
           "scene_no": 3,
@@ -297,7 +297,7 @@
             "easy to understand"
           ],
           "tip": "don't worry at all: 전혀 걱정하지 마세요",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_23.mp3"
         },
         {
           "scene_no": 3,
@@ -324,7 +324,7 @@
             "head to my class"
           ],
           "tip": "head to ~: ~로 향하다, 가다",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_25.mp3"
         },
         {
           "scene_no": 3,
@@ -336,7 +336,7 @@
             "Good luck with"
           ],
           "tip": "상대방의 수업이나 일에 행운을 빌어줄 때 Good luck with ~ 를 씁니다.",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_26.mp3"
         },
         {
           "scene_no": 3,
@@ -373,7 +373,7 @@
             "Good luck exploring"
           ],
           "tip": "Good luck + -ing: ~하는 데 행운을 빌어 / 잘해!",
-          "audio_file": ""
+          "audio_file": "en_261211_01_s03_29.mp3"
         }
       ]
     }
@@ -430,7 +430,7 @@
             "对了"
           ],
           "tip": "既…又…는 두 가지 장점을 동시에 나열할 때 쓰는 HSK 4급 핵심 구문입니다.",
-          "audio_file": ""
+          "audio_file": "zh_261211_01_s01_03.mp3"
         },
         {
           "scene_no": 1,
@@ -461,7 +461,7 @@
             "浪漫"
           ],
           "tip": "原来는 몰랐던 사실을 새롭게 알게 되었을 때 '알고 보니 ~구나'라는 뉘앙스로 씁니다.",
-          "audio_file": ""
+          "audio_file": "zh_261211_01_s02_05.mp3"
         },
         {
           "scene_no": 2,
@@ -492,7 +492,7 @@
             "挺像的"
           ],
           "tip": "一 + 동사 + 就…는 '~하자마자 바로 ~하다'라는 뜻으로, 一看就停不下来(한 번 보면 멈출 수 없다)처럼 쓰입니다.",
-          "audio_file": ""
+          "audio_file": "zh_261211_01_s02_07.mp3"
         },
         {
           "scene_no": 3,
@@ -523,7 +523,7 @@
             "好好聊聊"
           ],
           "tip": "找时间(시간을 내다/찾다) + 동사구는 바쁜 일상 속에서 따로 시간을 맞춰 무엇을 하자고 제안할 때 씁니다.",
-          "audio_file": ""
+          "audio_file": "zh_261211_01_s03_09.mp3"
         },
         {
           "scene_no": 3,
@@ -538,7 +538,7 @@
             "再见面"
           ],
           "tip": "미래의 약속 시점을 가리킬 때는 那时 대신 구어체 필수 표현인 到时候(그때가 되면)를 사용합니다.",
-          "audio_file": ""
+          "audio_file": "zh_261211_01_s03_10.mp3"
         },
         {
           "scene_no": 3,
